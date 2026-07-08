@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mania-0 — Book the Greatest WrestleMania Ever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #C9A84C;
+      --gold2:   #F0D080;
+      --red:     #C0001A;
+      --dark:    #0a0a0e;
+      --dark2:   #111118;
+      --dark3:   #1a1a24;
+      --white:   #ffffff;
+      --grey:    #999;
+      --light:   #e8e8e8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ==================
+       HERO
+    ================== */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(192,0,26,0.1) 0%, transparent 60%),
+        var(--dark);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.015) 2px,
+        rgba(255,255,255,0.015) 4px
+      );
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 20vw, 14rem);
+      line-height: 0.85;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, var(--gold2) 0%, var(--gold) 50%, #8a6820 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .hero-title-sub {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1rem, 4vw, 2rem);
+      letter-spacing: 0.25em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 32px;
+    }
+
+    .hero-tagline {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 400;
+      color: var(--light);
+      max-width: 600px;
+      line-height: 1.5;
+      margin-bottom: 48px;
+    }
+
+    .hero-tagline em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      color: var(--dark);
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      padding: 16px 48px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 30px rgba(201,168,76,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(201,168,76,0.5);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--grey);
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ==================
+       SECTIONS
+    ================== */
+
+    section {
+      padding: 80px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #bbb;
+    }
+
+    .section-body p + p {
+      margin-top: 16px;
+    }
+
+    .section-body em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .full-bleed {
+      background: var(--dark2);
+      max-width: 100%;
+      padding: 80px 20px;
+    }
+
+    .full-bleed-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ==================
+       STATS BAR
+    ================== */
+
+    .stats-bar {
+      background: var(--dark3);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 40px 20px;
+    }
+
+    .stats-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-item {}
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      background: linear-gradient(180deg, var(--gold2), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--grey);
+      text-transform: uppercase;
+    }
+
+    /* ==================
+       HOW IT WORKS
+    ================== */
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 40px;
+    }
+
+    .step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .step:last-child { border-bottom: none; }
+
+    .step-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: rgba(201,168,76,0.25);
+      line-height: 1;
+      min-width: 48px;
+    }
+
+    .step-content {}
+
+    .step-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    /* ==================
+       CARD TABLE
+    ================== */
+
+    .card-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 32px;
+    }
+
+    .card-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card-table tr:last-child { border-bottom: none; }
+
+    .card-table td {
+      padding: 12px 8px;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+
+    .card-table td:first-child {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+      padding-right: 20px;
+      width: 140px;
+    }
+
+    /* ==================
+       RULES LIST
+    ================== */
+
+    .rules-list {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rules-list li {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: #bbb;
+      line-height: 1.6;
+    }
+
+    .rules-list li::before {
+      content: '—';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .rules-list li strong {
+      color: var(--white);
+    }
+
+    /* ==================
+       SCORING
+    ================== */
+
+    .score-blocks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 500px) {
+      .score-blocks { grid-template-columns: 1fr; }
+    }
+
+    .score-block {
+      background: var(--dark3);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 20px;
+    }
+
+    .score-block-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .score-block-desc {
+      font-size: 0.85rem;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    .bonus-list {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bonus-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--dark3);
+      border-left: 2px solid var(--gold);
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+
+    .bonus-list li strong {
+      color: var(--white);
+    }
+
+    .bonus-pct {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    /* ==================
+       CTA FOOTER
+    ================== */
+
+    .cta-footer {
+      text-align: center;
+      padding: 100px 20px;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 70%),
+        var(--dark);
+    }
+
+    .cta-footer .hero-title {
+      font-size: clamp(3rem, 12vw, 8rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-footer p {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      color: var(--grey);
+      letter-spacing: 0.1em;
+      margin-bottom: 40px;
+    }
+
+    /* ==================
+       FOOTER
+    ================== */
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.75rem;
+      color: #555;
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.1em;
+    }
+
+    /* ==================
+       RED ACCENT LINE
+    ================== */
+
+    .red-line {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">The Granddaddy of Them All</div>
+    <div class="hero-title">MANIA-0</div>
+    <div class="hero-title-sub">Book the Greatest WrestleMania Ever</div>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">
+      Step into the shoes of the booker. <em>Over 400 matches. 40 years of history.</em> One chance to build the perfect card.
+    </p>
+    <a href="game.html" class="btn-primary">Start Booking</a>
+    <div class="hero-scroll">Scroll to learn more ↓</div>
+  </div>
+
+  <div class="red-line"></div>
+
+  <!-- WHAT IS IT -->
+  <section>
+    <div class="section-label">The Grandest Stage</div>
+    <h2 class="section-title">What is Mania-0?</h2>
+    <div class="section-body">
+      <p>Mania-0 is a free WrestleMania booking game where you build the ultimate 10-match card from <em>more than 400 matches</em> spanning every WrestleMania from the very beginning — when Vince McMahon put it all on the line in 1985 and changed sports entertainment forever — to today.</p>
+      <p>The glitz, the glamour, the moments that defined generations — they're all at your fingertips. But this isn't about the pyro or the celebrity guests. <em>This is about good old fashioned wrestling.</em></p>
+      <p>Spin the wheel, land on a WrestleMania, and draft one match to your card. Build show by show, slot by slot — from your opener to your midcard, through your semi-main, all the way to the match that closes the show. When your card is complete, it's rated against every real WrestleMania in history. Do you have what it takes to book the greatest WrestleMania ever staged?</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number">400+</div>
+        <div class="stat-label">Matches in the database</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">40+</div>
+        <div class="stat-label">Years of WrestleMania</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10</div>
+        <div class="stat-label">Slots to fill</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Reroll. Use it wisely.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">How it Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <div class="step-title">Spin the Wheel</div>
+          <div class="step-desc">Land on a random WrestleMania event from 1985 to today. Every event is in the pool until it's been used.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <div class="step-title">Pick One Match</div>
+          <div class="step-desc">Choose from the matches on that night's card. Once you've picked, that WrestleMania is locked — no going back.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <div class="step-title">Place it on Your Card</div>
+          <div class="step-desc">Put the match in the right slot. Every position has rules — you can't just throw a main event in the middle of the show.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <div class="step-title">Repeat Until Complete</div>
+          <div class="step-desc">Fill all 10 slots. Spin again, pick again, place again. Ten times. Then find out how your card stacks up.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="red-line"></div>
+
+  <!-- THE CARD -->
+  <div class="full-bleed">
+    <div class="full-bleed-inner">
+      <div class="section-label">The Structure</div>
+      <h2 class="section-title">Building Your Card</h2>
+      <p class="section-body">A WrestleMania card has 10 matches, and each slot has a role. Just like a real booker, you must fill every position with the right type of match.</p>
+      <table class="card-table">
+        <tr><td>Match 1</td><td>Opener</td></tr>
+        <tr><td>Match 2</td><td>Lower Card</td></tr>
+        <tr><td>Match 3</td><td>Lower Card or Midcard</td></tr>
+        <tr><td>Match 4</td><td>Midcard</td></tr>
+        <tr><td>Match 5</td><td>Midcard or Featured Match</td></tr>
+        <tr><td>Match 6–8</td><td>Midcard, Upper Card or Featured Match</td></tr>
+        <tr><td>Match 9</td><td>Semi-Main Event — Featured Match or World Title only</td></tr>
+        <tr><td>Match 10</td><td>The Main Event</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- THE RULES -->
+  <section>
+    <div class="section-label">The Law</div>
+    <h2 class="section-title">The Rules</h2>
+    <ul class="rules-list">
+      <li><span><strong>One WrestleMania per pick.</strong> Once you select a match from an event, that WrestleMania is locked forever.</span></li>
+      <li><span><strong>No repeat wrestlers.</strong> A wrestler can only appear once across your entire card.</span></li>
+      <li><span><strong>The Opener Rule.</strong> Any match billed as an opener can only go in Match 1. No exceptions.</span></li>
+      <li><span><strong>The Main Event Rule.</strong> A Main Event match can only close the show in Match 10 — even if it would technically fit elsewhere.</span></li>
+      <li><span><strong>The Semi-Main Rule.</strong> Match 9 must be either a World Title match (men's or women's) or a Featured Match. Openers and Main Events are excluded entirely.</span></li>
+      <li><span><strong>Unrated matches cannot be selected.</strong> If a match has no Cagematch rating, it's off the table.</span></li>
+      <li><span><strong>One reroll.</strong> If you spin a WrestleMania with nothing usable, you can reroll once. After that, you must pick from whatever you're given.</span></li>
+    </ul>
+  </section>
+
+  <div class="red-line"></div>
+
+  <!-- SCORING -->
+  <div class="full-bleed">
+    <div class="full-bleed-inner">
+      <div class="section-label">The Verdict</div>
+      <h2 class="section-title">Your Score</h2>
+      <p class="section-body">Your card is judged in two ways — because WrestleMania has always been about more than just pure mat quality. This isn't the bingo halls, folks.</p>
+
+      <div class="score-blocks">
+        <div class="score-block">
+          <div class="score-block-title">Cagematch Rating</div>
+          <div class="score-block-desc">Each match carries a Cagematch score — the gold standard for in-ring quality among wrestling fans. Your average is ranked against every real WrestleMania in history.</div>
+        </div>
+        <div class="score-block">
+          <div class="score-block-title">IMDb Comparison</div>
+          <div class="score-block-desc">Your score is then modified for variety and compared against every WrestleMania's IMDb rating — measuring how your card holds up as a spectacle, not just a wrestling show.</div>
+        </div>
+      </div>
+
+      <br><br>
+      <div class="section-label">Variety Bonuses</div>
+      <p class="section-body">A great WrestleMania card isn't just a collection of great matches — it's a show. Variety bonuses are applied to your IMDb comparison score for building a well-rounded card.</p>
+
+      <ul class="bonus-list">
+        <li><span><strong>Women's match on the card</strong> <span style="color:#888;font-size:0.8rem">(per match, up to 3)</span></span><span class="bonus-pct">+2% each</span></li>
+        <li><span><strong>Mixed match on the card</strong></span><span class="bonus-pct">+1%</span></li>
+        <li><span><strong>Midcard title defended</strong></span><span class="bonus-pct">+2%</span></li>
+        <li><span><strong>Tag team match included</strong></span><span class="bonus-pct">+2%</span></li>
+        <li><span><strong>The Undertaker appears</strong></span><span class="bonus-pct">+2%</span></li>
+        <li style="border-left-color: var(--gold2);"><span><strong>Maximum variety bonus</strong></span><span class="bonus-pct" style="color:var(--gold2)">+13%</span></li>
+      </ul>
+
+      <br><br>
+      <div class="section-label">Quality Bonuses</div>
+      <p class="section-body">An elite match in a prominent slot — the Opener, Match 8, the Semi-Main Event, or the Main Event — will boost your score. The Main Event carries the highest reward.</p>
+
+      <ul class="bonus-list">
+        <li><span><strong>Rated 9.00–9.49</strong> <span style="color:#888;font-size:0.8rem">(Match 1, 8, 9 / Match 10)</span></span><span class="bonus-pct">+1.5% / +2%</span></li>
+        <li><span><strong>Rated 9.50–9.89</strong> <span style="color:#888;font-size:0.8rem">(Match 1, 8, 9 / Match 10)</span></span><span class="bonus-pct">+3% / +4%</span></li>
+        <li><span><strong>Rated 9.90–9.99</strong> <span style="color:#888;font-size:0.8rem">(Match 1, 8, 9 / Match 10)</span></span><span class="bonus-pct">+4.5% / +7%</span></li>
+        <li><span><strong>Rated 10.00</strong> <span style="color:#888;font-size:0.8rem">(Match 1, 8, 9 / Match 10)</span></span><span class="bonus-pct">+7% / +10%</span></li>
+      </ul>
+
+      <br><br>
+      <div class="section-label">Quality Penalties</div>
+      <p class="section-body">A poor performance in a prominent slot damages the whole show. The Opener and Main Event carry the steepest penalties, with the Semi-Main and Match 8 slightly lesser.</p>
+
+      <ul class="bonus-list">
+        <li style="border-left-color: var(--red);"><span><strong>Rated 5.00–5.99</strong> <span style="color:#888;font-size:0.8rem">(Match 1 &amp; 10 / Match 9 / Match 8)</span></span><span class="bonus-pct" style="color:var(--red)">-2% / -1.5% / -1%</span></li>
+        <li style="border-left-color: var(--red);"><span><strong>Rated 4.00–4.99</strong> <span style="color:#888;font-size:0.8rem">(Match 1 &amp; 10 / Match 9 / Match 8)</span></span><span class="bonus-pct" style="color:var(--red)">-4% / -3% / -2%</span></li>
+        <li style="border-left-color: var(--red);"><span><strong>Rated 3.00–3.99</strong> <span style="color:#888;font-size:0.8rem">(Match 1 &amp; 10 / Match 9 / Match 8)</span></span><span class="bonus-pct" style="color:var(--red)">-6% / -4.5% / -3%</span></li>
+        <li style="border-left-color: var(--red);"><span><strong>Rated 2.00–2.99</strong> <span style="color:#888;font-size:0.8rem">(Match 1 &amp; 10 / Match 9 / Match 8)</span></span><span class="bonus-pct" style="color:var(--red)">-8% / -6% / -4%</span></li>
+        <li style="border-left-color: var(--red);"><span><strong>Rated 1.00–1.99</strong> <span style="color:#888;font-size:0.8rem">(Match 1 &amp; 10 / Match 9 / Match 8)</span></span><span class="bonus-pct" style="color:var(--red)">-10% / -7.5% / -5%</span></li>
+        <li style="border-left-color: var(--red);"><span><strong>Rated 0.00–0.99</strong> <span style="color:#888;font-size:0.8rem">(Match 1 &amp; 10 / Match 9 / Match 8)</span></span><span class="bonus-pct" style="color:var(--red)">-12% / -9% / -6%</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CTA FOOTER -->
+  <div class="cta-footer">
+    <div class="hero-title">MANIA-0</div>
+    <p>The Granddaddy of Them All awaits.</p>
+    <a href="game.html" class="btn-primary">Start Booking</a>
+  </div>
+
+  <footer>
+    Mania-0 &nbsp;·&nbsp; Created by wrestling fans &nbsp;·&nbsp; Not affiliated with WWE
+  </footer>
+
+</body>
+</html>
